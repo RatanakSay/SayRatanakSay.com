@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Do you love me?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg,#f0f8ff,#ffe4e1);
+      overflow: hidden;
+      position: relative;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .buttons {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1.25rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      position: relative;
+      user-select: none;
+    }
+    #yes {
+      background: green;
+      color: black;
+    }
+    #no {
+      background: red;
+      color: black;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: none; /* instant teleport */
+    }
+  </style>
+</head>
+<body>
+  <h1>Are You Gay?</h1>
+  <div class="buttons" id="container">
+    <button id="no">No</button>
+    <button id="yes">Yes</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const container = document.getElementById('container');
+
+    function teleportButton() {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // compute max top/left so button stays fully inside viewport
+      const padding = 8; // a little padding
+      const maxX = window.innerWidth - btnRect.width - padding;
+      const maxY = window.innerHeight - btnRect.height - padding;
+
+      // choose random position within visible area
+      const randX = Math.floor(Math.random() * (maxX - padding)) + padding;
+      const randY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+      // apply absolute positioning relative to viewport via fixed (so it doesn't jump weirdly)
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randX + 'px';
+      noBtn.style.top = randY + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', teleportButton);
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      teleportButton();
+    });
+    noBtn.addEventListener('focus', teleportButton);
+
+    yesBtn.addEventListener('click', () => {
+      alert("yes i know it too");
+    });
+
+    // initialize "No" in a reasonable spot
+    window.addEventListener('load', () => {
+      // center it near the right of yes initially
+      const yesRect = yesBtn.getBoundingClientRect();
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = '50%';
+      noBtn.style.top = '0';
+      noBtn.style.transform = 'translateX(-50%)';
+    });
+  </script>
+</body>
+</html>
